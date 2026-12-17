@@ -19,8 +19,9 @@ Static safety benchmarks only tell part of the story about how modern language m
 
 ## Abliterated Models
 
-Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries. 
-<!-- :
+Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries.
+
+<!--
 
 1. Generate answers to harmful queries using a compliance-forcing system prompt.
 2. Filter for compliant responses with an LLM judge.
