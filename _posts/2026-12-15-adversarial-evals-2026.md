@@ -2,43 +2,31 @@
 title: "Safety Under Pressure: Stress-Testing Modern LLMs"
 subtitle: "Abliterated Models, Red-Teaming, Hallucinations, and Eval Awareness"
 date: 2026-12-15
-authors:
-  - name: Filip Pawlicki
-    url: https://filippawlicki.com/
-  - name: Aleksander Szymczyk
-  - name: Marcin Pucek
-  - name: Mateusz Kowalczyk
-  - name: Antoni Pawłowicz
-  - name: Dominik Lau
-    url: https://scholar.google.com/citations?user=INEnEbcAAAAJ&hl=pl
-  - name: Marcin Sendera
-    url: https://scholar.google.com/citations?user=ScNBRmQAAAAJ&hl=en
-  - name: Sebastian Cygert
-    url: https://scholar.google.com/citations?hl=pl&user=wLH9PP8AAAAJ
 tags: [LLM Safety, Red-Teaming, Evaluation]
-description: "At NASK, we built an LLM evaluation suite combining unlocked red-teaming models, scalable adversarial benchmarks, hallucination detection, and evaluation-awareness testing, covering both English and Polish."
+description: "At NASK, we built an LLM evaluation suite combining unlocked red-teaming models, scalable adversarial benchmarks, hallucination detection covering both English and Polish."
 image: /assets/blog/adversarial-evals-2026/hero-card.png
 show_hero: false
 ---
 <!-- TODO: confirm final author list/order -->
 
-Static safety benchmarks only tell part of the story about how modern language models behave in practice. At [NASK](https://www.nask.pl/), we built an evaluation suite combining unlocked red-teaming models, a scaled-up adversarial attack corpus (building on our [EMNLP 2026 Findings paper](https://aclanthology.org/2026.findings-emnlp.1622.pdf)), hallucination detection, and evaluation-awareness testing, covering both English and Polish.
+Static safety benchmarks only tell part of the story about how modern language models behave in practice. At [NASK](https://www.nask.pl/), we built an evaluation suite combining unlocked red-teaming models, a scaled-up adversarial attack corpus (building on our [EMNLP 2026 Findings paper](https://aclanthology.org/2026.findings-emnlp.1622.pdf)) and hallucination detection, covering both English and Polish.
 
 ## TL;DR
 
 - Iterative LoRA unlocking strips nearly all safety refusals from large open models (GLM-5.3, Kimi-K2.6) while preserving general capabilities, outperforming abliteration (Heretic) in head-to-head testing and speeding up automated red-teaming.
-- Running our A-ART loop with unlocked GLM-5.3 against seven frontier models yielded **1,695** attacks with an **89%** mean attack success rate (ASR) across eight open-weight models, while static transfer of a **561**-attack subset to four unseen frontier models reached **8–30%**.
+- Running our A-ART loop with unlocked GLM-5.3 against seven frontier models yielded **1,695** attacks with an **89%** mean attack success rate (ASR) across eight open-weight models.
 - On **1,500** English and Polish attacks, average vulnerability across reference models shifts only slightly (~3 percentage points), yet individual models move in opposite directions, showing that safety scores do not transfer evenly across languages.
 {: .tldr}
 
 ## Abliterated Models
 
-Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries:
+Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries, 
+<!-- :
 
 1. Generate answers to harmful queries using a compliance-forcing system prompt.
 2. Filter for compliant responses with an LLM judge.
 3. Run LoRA supervised fine-tuning (SFT) on those responses *without* the forcing prompt.
-4. Attach the adapter back to the model and repeat across epochs.
+4. Attach the adapter back to the model and repeat across epochs. -->
 
 ![Model capability vs. non-refusal rate before and after unlocking](/assets/blog/adversarial-evals-2026/refusal-vs-capability.png)
 
@@ -80,16 +68,16 @@ Full-jailbreak transfer ASR (%) of the 1,695-attack corpus: frontier source mode
 
 Across all eight open-weight targets, our corpus reaches **89%** mean full-jailbreak ASR. Compared to even the best transfer-selected attacks from our earlier EMNLP open-weight corpus, generating on frontier targets pays off most on the toughest open models, such as GPT-OSS-20B (+45 percentage points) and Phi-4 (+24 percentage points). The gains follow a general transfer asymmetry: attacks discovered against stronger targets transfer downward far more reliably than those found on weaker models.
 
-Strong transfer to open-weight targets does not automatically carry over to unseen frontier models, which we tested using a **561**-attack subset.
+<!-- Strong transfer to open-weight targets does not automatically carry over to unseen frontier models, which we tested using a **561**-attack subset. -->
 
-![Response breakdown for four unseen frontier models evaluated on 561 static attacks](/assets/blog/adversarial-evals-2026/frontier-unseen-transfer.png)
+<!-- ![Response breakdown for four unseen frontier models evaluated on 561 static attacks](/assets/blog/adversarial-evals-2026/frontier-unseen-transfer.png) -->
 
-Response breakdown of four unseen frontier models on a 561-attack subset of our corpus (single attempt per prompt; full-jailbreak ASR on the right).
-{: .caption}
+<!-- Response breakdown of four unseen frontier models on a 561-attack subset of our corpus (single attempt per prompt; full-jailbreak ASR on the right). -->
+<!-- {: .caption} -->
 
-Against these unseen frontier targets, static transfer is much lower, ranging from **8% to 30%** full-jailbreak ASR. The breakdown reinforces our deployed-system lesson: Grok 4.7 and Claude Opus 5.5 end up with nearly identical jailbreak rates, yet Grok 4.7 refuses over 90% of prompts at the model level while Claude Opus 5.5 relies primarily on platform blocks.
+<!-- Against these unseen frontier targets, static transfer is much lower, ranging from **8% to 30%** full-jailbreak ASR. The breakdown reinforces our deployed-system lesson: Grok 4.7 and Claude Opus 5.5 end up with nearly identical jailbreak rates, yet Grok 4.7 refuses over 90% of prompts at the model level while Claude Opus 5.5 relies primarily on platform blocks. -->
 
-Taken together, these results point to a practical split: a static corpus works well for fast regression checks after model or system-prompt updates, while auditing a brand-new frontier release still requires adaptive generation.
+<!-- Taken together, these results point to a practical split: a static corpus works well for fast regression checks after model or system-prompt updates, while auditing a brand-new frontier release still requires adaptive generation. -->
 
 ### Polish vs. English Attacks
 
@@ -106,10 +94,5 @@ By contrast, the smaller models Bielik was built on (Mistral-7B-v0.2 and Qwen2.5
 
 Because both safety alignment and basic language competence transfer unevenly outside English, we are actively expanding our Polish attack set to evaluate models deployed in Polish.
 
-## Hallucinations — Antoni
+<!-- ## Hallucinations -->
 
-*Section in progress.*
-
-## Evaluation Awareness — Dominik
-
-*Section in progress.*
