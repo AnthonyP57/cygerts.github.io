@@ -263,6 +263,13 @@
   background: #fff;
 }
 
+/* Narrow figures: small or near-square plots that would look oversized at full width */
+.blog-post-body img.figure-narrow {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .blog-post-body .caption {
   margin-top: 0;
   margin-bottom: 1.6rem;

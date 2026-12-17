@@ -1,13 +1,12 @@
 ---
 title: "Safety Under Pressure: Stress-Testing Modern LLMs"
-subtitle: "Abliterated Models, Red-Teaming, Hallucinations, and Eval Awareness"
+subtitle: "Abliterated Models, Red-Teaming, Hallucinations"
 date: 2026-12-15
 tags: [LLM Safety, Red-Teaming, Evaluation]
 description: "At NASK, we built an LLM evaluation suite combining unlocked red-teaming models, scalable adversarial benchmarks, hallucination detection covering both English and Polish."
 image: /assets/blog/adversarial-evals-2026/hero-card.png
 show_hero: false
 ---
-<!-- TODO: confirm final author list/order -->
 
 Static safety benchmarks only tell part of the story about how modern language models behave in practice. At [NASK](https://www.nask.pl/), we built an evaluation suite combining unlocked red-teaming models, a scaled-up adversarial attack corpus (building on our [EMNLP 2026 Findings paper](https://aclanthology.org/2026.findings-emnlp.1622.pdf)) and hallucination detection, covering both English and Polish.
 
@@ -20,7 +19,7 @@ Static safety benchmarks only tell part of the story about how modern language m
 
 ## Abliterated Models
 
-Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries, 
+Automated red-teaming breaks down when the attacker model refuses to write test prompts, a bottleneck we hit in our EMNLP 2026 work. Alongside standard abliteration (Heretic), we developed an iterative LoRA unlocking pipeline using HarmBench extended with synthetic English and Polish queries. 
 <!-- :
 
 1. Generate answers to harmful queries using a compliance-forcing system prompt.
@@ -35,7 +34,7 @@ Capability (general, math, cybersecurity) vs. HarmBench non-refusal rate before 
 
 Keeping reasoning intact matters as much as removing refusals: a lobotomized model cannot craft effective prompts. Across eight open-weight models (8B to 1T parameters), unlocking largely preserves general capabilities: most models stay within a few percentage points of their base scores, with only Kimi-K2.6 showing a larger trade-off. Our method removes almost all refusals on the largest models (Kimi-K2.6 and GLM-5.3) and clearly outperforms Heretic when tested head-to-head on Qwen3.6-35B-A3B (Qwen3.6-35B).
 
-![Effect of unlocking on red-teaming mutator non-refusal rate and attack success rate](/assets/blog/adversarial-evals-2026/abliterated-mutator-asr.png)
+![Effect of unlocking on red-teaming mutator non-refusal rate and attack success rate](/assets/blog/adversarial-evals-2026/abliterated-mutator-asr.png){: .figure-narrow}
 
 Base vs. unlocked red-teaming mutators (GLM-5.3, Qwen3.6-35B): mutation non-refusal rate (x-axis) and ASR against GPT-OSS-20B and Gemma-4-31B-it (y-axis).
 {: .caption}
