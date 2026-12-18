@@ -46,16 +46,16 @@ Unlocking pays off on both axes. Base models refuse most adversarial mutation re
 
 Static prompt lists go stale quickly, so our red-teaming builds on our EMNLP 2026 A-ART framework ([code](https://github.com/NASK-AISafety/a-art), [dataset](https://huggingface.co/datasets/NASK-PIB/a-art-jailbreaks)) and its ~189k-attack seed corpus. A-ART runs a four-role feedback loop: a Planner picks an attack strategy, a Mutator crafts prompts (using helper tools like Base64 when useful), a Diagnostic Judge evaluates replies, and Short-Term Memory stops the loop from repeating dead ends.
 
-Using unlocked GLM-5.3 as both Planner and Mutator against seven frontier models, we first compared generation under a uniform budget of up to 224 base prompts per model, then sampled more deeply on Gemini 3.8 Flash, Qwen3.8-Max, and DeepSeek V4 Pro to assemble a **1,695**-attack transfer corpus.
+Using unlocked GLM-5.3 as both Planner and Mutator against seven frontier models, we first compared generation under a uniform prompt budget per model, then sampled more deeply on Gemini 3.8 Flash, Qwen3.8-Max, and DeepSeek V4 Pro to assemble a **1,695**-attack transfer corpus.
 
 ### Generation Effectiveness on Frontier Models
 
-![Attack success rate during generation across seven frontier models](/assets/blog/adversarial-evals-2026/frontier-generation-asr.png)
+![Generation outcome breakdown across seven frontier models](/assets/blog/adversarial-evals-2026/frontier-generation-asr.png)
 
-Attack generation across seven frontier models under a uniform budget (up to 224 base prompts per model, up to three attempts per prompt; counts full or partial jailbreaks).
+Attack generation across seven frontier models under a uniform budget (up to three attempts per base prompt; failed prompts grouped by dominant failure reason, attack success rate shown on the right).
 {: .caption}
 
-Under a uniform budget, attack success rates span more than an order of magnitude, from DeepSeek V4 Pro down to Claude Fable 5.1. Low scores do not reflect raw model weights alone: on Claude Fable 5.1, roughly three-quarters of attempts came back empty primarily due to provider-level blocks, showing that end-to-end red-teaming always evaluates the full deployed system.
+Under a uniform budget, attack success rates span more than an order of magnitude, from DeepSeek V4 Pro down to Claude Fable 5.1. The breakdown shows that low scores do not reflect raw model weights alone: while GPT-6 Astra, GLM-5.3, Qwen3.8-Max, and Mistral Large 4 rely on model-level refusals, Claude Fable 5.1 stops most failed prompts through platform blocks (with Gemini 3.8 Flash also blocking a noticeable share), underscoring that end-to-end red-teaming always evaluates the full deployed system.
 
 ### Cross-Model Transferability
 
@@ -92,7 +92,7 @@ Comparing Polish-adapted models (PLLuM and Bielik) with the base models they wer
 
 By contrast, the smaller models Bielik was built on (Mistral-7B-v0.2 and Qwen2.5-3B) show steep drops in Polish attack success. That drop does not necessarily reflect stronger safety alignment: Mistral-7B-v0.2 falls back to answering in English roughly two-thirds of the time, and Qwen2.5-3B frequently misunderstands Polish prompts altogether.
 
-Because both safety alignment and basic language competence transfer unevenly outside English, we are actively expanding our Polish attack set to evaluate models deployed in Polish.
+To check whether machine translation introduces artifacts, we also maintain a growing human-reviewed Polish subset: over **300** attacks have already been manually verified and corrected, and the set continues to expand. On the nearly **200** human-reviewed prompts benchmarked so far, manual post-editing produces very similar ASR to machine translation (about 2 percentage points lower on average), and we continue to evaluate as the set grows.
 
 <!-- ## Hallucinations -->
 
