@@ -200,10 +200,10 @@ permalink: /publications/
         <h3 class="pub-title">Uncovering the Tells: Efficient Black-Box Audits for LLM Data Contamination</h3>
         <p class="pub-authors">Dominik B. Lau, Filip Pawlicki, Jan Dubiński, Sebastian Cygert</p>
         <div class="pub-meta">
-          <span class="pub-chip venue">arXiv Preprint</span>
+          <span class="pub-chip venue">ICLR 2027</span>
         </div>
         <div class="pub-links">
-          <a href="/project-pages/uncovering-the-tells/">HTML</a>
+          <a href="/project-pages/uncovering-the-tells/">Project page</a>
           <a href="https://arxiv.org/pdf/2611.30639" target="_blank" rel="noopener noreferrer">PDF</a>
           <a href="https://github.com/NASK-AISafety/uncovering-the-tells" target="_blank" rel="noopener noreferrer">Code</a>
         </div>
